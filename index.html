@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StoreBooks | Sua livraria online</title>
+  <meta name="description" content="StoreBooks - loja online de livros com layout responsivo e animações.">
+  <meta name="theme-color" content="#0b0f0d">
+
+  <!-- Bootstrap: navbar, header, footer, modais/offcanvas e estrutura de layout -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- TailwindCSS (CDN) + configuração em tailwind.config.js -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="tailwind.config.js"></script>
+  <style type="text/tailwindcss">
+    @layer components {
+      /* Sublinhado animado (growing underline) */
+      .link-anim { @apply relative inline-block no-underline; }
+      .link-anim::after { content: ""; @apply absolute left-0 -bottom-1 h-0.5 w-0 bg-brand-400; }
+      .link-anim:hover::after { @apply animate-underlineGrow; }
+    }
+  </style>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-body bg-ink-900 text-mist">
+
+  <!-- HEADER / NAVBAR (Bootstrap) -->
+  <header class="sticky-top bg-ink-950/95 border-b border-ink-500 backdrop-blur">
+    <nav class="navbar navbar-expand-lg py-2">
+      <div class="container">
+        <a class="navbar-brand font-display text-2xl font-extrabold !text-brand-400 animate-fadeIn" href="#inicio">
+          <i class="bi bi-book-half me-2"></i>StoreBooks
+        </a>
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button type="button" data-act="fav-filter" class="relative w-10 h-10 rounded-full bg-ink-600 text-brand-400 transition active:scale-90 hover:bg-ink-500" aria-label="Ver favoritos">
+            <i class="bi bi-heart"></i>
+            <span id="wish-count" class="absolute -top-1 -right-1 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-brand-500 text-ink-900 text-[10px] font-bold grid place-items-center">0</span>
+          </button>
+          <button type="button" class="relative w-10 h-10 rounded-full bg-brand-500 text-ink-900 transition active:scale-90 hover:bg-brand-400" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-controls="cartPanel" aria-label="Abrir carrinho">
+            <i class="bi bi-cart3"></i>
+            <span id="cart-count" class="hidden absolute -top-1 -right-1 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-ink-900 text-brand-400 border border-brand-500 text-[10px] font-bold grid place-items-center">0</span>
+          </button>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse order-lg-2" id="menu">
+          <ul class="navbar-nav mx-auto gap-lg-3 my-3 my-lg-0">
+            <li class="nav-item animate-fadeIn" style="animation-delay:300ms"><a class="nav-link link-anim !text-mist hover:!text-brand-400" href="#inicio">Início</a></li>
+            <li class="nav-item animate-fadeIn" style="animation-delay:420ms"><a class="nav-link link-anim !text-mist hover:!text-brand-400" href="#destaques">Destaques</a></li>
+            <li class="nav-item animate-fadeIn" style="animation-delay:540ms"><a class="nav-link link-anim !text-mist hover:!text-brand-400" href="#categorias">Categorias</a></li>
+            <li class="nav-item animate-fadeIn" style="animation-delay:660ms"><a class="nav-link link-anim !text-mist hover:!text-brand-400" href="#livros">Livros</a></li>
+          </ul>
+          <!-- Busca expansiva -->
+          <div class="relative animate-fadeIn me-lg-3" style="animation-delay:800ms">
+            <i class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-brand-500"></i>
+            <input id="search" type="search" placeholder="Buscar livros..." aria-label="Buscar livros" autocomplete="off"
+              class="w-44 sm:w-40 focus:w-64 md:focus:w-72 transition-all duration-500 ease-in-out rounded-full bg-ink-600 text-mist placeholder:text-mist-muted pl-10 pr-4 py-2 text-sm outline-none border border-ink-500 focus:border-brand-500 focus:shadow-glow">
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-ink-800 to-ink-900">
+      <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=70" alt="" aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover opacity-25" onerror="this.remove()">
+      <div class="absolute inset-0 bg-gradient-to-r from-ink-950/90 via-ink-900/70 to-transparent"></div>
+      <div class="container relative py-18 lg:py-22 text-center md:text-start">
+        <div class="row align-items-center g-5">
+          <div class="col-md-7">
+            <p class="text-brand-400 font-semibold uppercase tracking-widest text-sm animate-fadeIn" style="animation-delay:200ms">Nova coleção 2026</p>
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight mt-3 animate-fadeIn" style="animation-delay:400ms">Encontre sua próxima <span class="text-brand-400">grande leitura</span></h1>
+            <p class="text-mist-muted mt-4 text-base md:text-lg max-w-xl mx-auto md:mx-0 animate-fadeIn" style="animation-delay:600ms">Clássicos, lançamentos e tecnologia com frete grátis acima de R$ 99. Use o cupom <strong class="text-brand-400">VERDE10</strong> e ganhe 10% de desconto.</p>
+            <div class="flex flex-wrap gap-3 justify-center md:justify-start mt-6 animate-fadeIn" style="animation-delay:800ms">
+              <a href="#livros" class="px-8 py-3 rounded-full bg-brand-500 text-ink-900 font-semibold no-underline shadow-book transition duration-150 ease-out hover:bg-brand-400 hover:scale-105 active:scale-95">Ver livros</a>
+              <a href="#destaques" class="px-8 py-3 rounded-full border border-brand-500 text-brand-400 font-semibold no-underline transition duration-150 ease-out hover:bg-brand-500/10 active:scale-95">Livro em destaque</a>
+            </div>
+          </div>
+          <div class="col-md-5 d-none d-md-block">
+            <img src="assets/hobbit.svg" alt="Livro em destaque" id="hero-cover" class="w-56 lg:w-64 mx-auto rounded-xl shadow-book animate-floatY">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="bg-ink-800 border-y border-ink-500">
+      <div class="container py-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-center sm:text-start">
+          <div><i class="bi bi-truck text-brand-400 text-xl me-2 align-middle"></i>Frete grátis acima de R$ 99</div>
+          <div><i class="bi bi-shield-check text-brand-400 text-xl me-2 align-middle"></i>Compra 100% segura</div>
+          <div><i class="bi bi-arrow-repeat text-brand-400 text-xl me-2 align-middle"></i>Troca em até 7 dias</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTAQUES (CSS Grid com áreas nomeadas) -->
+    <section id="destaques" class="container py-18">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-10">Livro em destaque</h2>
+      <div class="featured-grid bg-ink-700 border border-ink-500 rounded-3xl p-6 lg:p-10 shadow-book">
+        <div class="area-image" id="featured-cover"></div>
+        <div class="area-title text-center md:text-start">
+          <span class="text-brand-400 font-semibold uppercase text-xs tracking-widest">Fantasia</span>
+          <h3 class="font-display text-3xl lg:text-4xl font-extrabold mt-1">O Hobbit</h3>
+          <p class="text-mist-muted mb-0">J.R.R. Tolkien</p>
+        </div>
+        <div class="area-desc text-center md:text-start">
+          <p class="text-mist-muted text-base lg:text-lg">Bilbo Bolseiro vive uma jornada inesperada ao lado de treze anões e do mago Gandalf em busca de um tesouro guardado por um dragão. Uma aventura que marcou gerações.</p>
+          <div class="flex flex-wrap gap-3 justify-center md:justify-start mt-5">
+            <button type="button" data-act="add-open" data-id="hobbit" class="px-6 py-3 rounded-full bg-brand-500 text-ink-900 font-semibold transition duration-150 ease-out hover:bg-brand-400 active:scale-95">Adicionar ao carrinho · R$ 54,90</button>
+            <button type="button" data-act="detail" data-id="hobbit" class="px-6 py-3 rounded-full border border-ink-500 text-mist font-medium transition duration-150 ease-out hover:border-brand-500 hover:text-brand-400 active:scale-95">Detalhes</button>
+          </div>
+        </div>
+        <aside class="area-meta border-l-2 border-brand-500 ps-6 text-mist-muted text-sm">
+          <p class="font-semibold text-mist mb-2">Detalhes</p>
+          <ul class="list-unstyled space-y-2">
+            <li><i class="bi bi-truck text-brand-400 me-2"></i>Frete grátis acima de R$ 99</li>
+            <li><i class="bi bi-star-fill text-brand-400 me-2"></i>4,9 de avaliação</li>
+            <li><i class="bi bi-box-seam text-brand-400 me-2"></i>Entrega em até 5 dias</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CATEGORIAS (slide-in via Intersection Observer; clicáveis) -->
+    <section id="categorias" class="bg-ink-800 border-y border-ink-500 py-18">
+      <div class="container overflow-hidden">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-10">Categorias</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 md:gap-6">
+          <button type="button" data-cat="Romance" class="reveal opacity-0 text-start bg-ink-700 border border-ink-500 rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500 hover:shadow-book active:scale-95" data-delay="0"><i class="bi bi-journal-richtext text-3xl text-brand-400"></i><h3 class="font-display text-lg font-bold mt-3 mb-0">Romance</h3><p class="text-mist-muted text-sm mb-0">Clássicos brasileiros</p></button>
+          <button type="button" data-cat="Fantasia" class="reveal opacity-0 text-start bg-ink-700 border border-ink-500 rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500 hover:shadow-book active:scale-95" data-delay="100"><i class="bi bi-stars text-3xl text-brand-400"></i><h3 class="font-display text-lg font-bold mt-3 mb-0">Fantasia</h3><p class="text-mist-muted text-sm mb-0">Mundos incríveis</p></button>
+          <button type="button" data-cat="Tecnologia" class="reveal opacity-0 text-start bg-ink-700 border border-ink-500 rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500 hover:shadow-book active:scale-95" data-delay="200"><i class="bi bi-cpu text-3xl text-brand-400"></i><h3 class="font-display text-lg font-bold mt-3 mb-0">Tecnologia</h3><p class="text-mist-muted text-sm mb-0">Código e inovação</p></button>
+          <button type="button" data-cat="Infantil" class="reveal opacity-0 text-start bg-ink-700 border border-ink-500 rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500 hover:shadow-book active:scale-95" data-delay="300"><i class="bi bi-emoji-smile text-3xl text-brand-400"></i><h3 class="font-display text-lg font-bold mt-3 mb-0">Infantil</h3><p class="text-mist-muted text-sm mb-0">Para todas as idades</p></button>
+          <button type="button" data-cat="Ficção" class="reveal opacity-0 text-start bg-ink-700 border border-ink-500 rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500 hover:shadow-book active:scale-95" data-delay="400"><i class="bi bi-rocket-takeoff text-3xl text-brand-400"></i><h3 class="font-display text-lg font-bold mt-3 mb-0">Ficção</h3><p class="text-mist-muted text-sm mb-0">Distopias e futuros</p></button>
+          <button type="button" data-cat="Não ficção" class="reveal opacity-0 text-start bg-ink-700 border border-ink-500 rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-500 hover:shadow-book active:scale-95" data-delay="500"><i class="bi bi-lightbulb text-3xl text-brand-400"></i><h3 class="font-display text-lg font-bold mt-3 mb-0">Não ficção</h3><p class="text-mist-muted text-sm mb-0">Ideias e história</p></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVROS -->
+    <section id="livros" class="container py-18">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-8">Nossos livros</h2>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
+          <button type="button" data-cat-chip="Todos" class="px-4 py-2 rounded-full text-sm font-medium transition active:scale-95">Todos</button>
+          <button type="button" data-cat-chip="Romance" class="px-4 py-2 rounded-full text-sm font-medium transition active:scale-95">Romance</button>
+          <button type="button" data-cat-chip="Fantasia" class="px-4 py-2 rounded-full text-sm font-medium transition active:scale-95">Fantasia</button>
+          <button type="button" data-cat-chip="Tecnologia" class="px-4 py-2 rounded-full text-sm font-medium transition active:scale-95">Tecnologia</button>
+          <button type="button" data-cat-chip="Infantil" class="px-4 py-2 rounded-full text-sm font-medium transition active:scale-95">Infantil</button>
+          <button type="button" data-cat-chip="Ficção" class="px-4 py-2 rounded-full text-sm font-medium transition active:scale-95">Ficção</button>
+          <button type="button" data-cat-chip="Não ficção" class="px-4 py-2 rounded-full text-sm font-medium transition active:scale-95">Não ficção</button>
+          <button type="button" id="fav-filter" data-act="fav-filter" class="px-4 py-2 rounded-full text-sm font-medium transition active:scale-95"><i class="bi bi-heart-fill me-1"></i>Favoritos</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="count" class="text-sm text-mist-muted"></span>
+          <select id="sort" class="form-select form-select-sm w-auto" aria-label="Ordenar livros">
+            <option value="relevance">Relevância</option>
+            <option value="rating">Melhor avaliados</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+            <option value="title">Título (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 xl:gap-8"></div>
+
+      <div id="empty" class="hidden text-center py-18">
+        <i class="bi bi-search text-5xl text-brand-500"></i>
+        <p class="mt-3 text-mist-muted">Nenhum livro encontrado.</p>
+        <button type="button" data-act="reset" class="mt-2 px-6 py-2 rounded-full bg-brand-500 text-ink-900 font-semibold transition hover:bg-brand-400 active:scale-95">Limpar filtros</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Bootstrap) -->
+  <footer class="bg-ink-950 border-t border-ink-500 text-mist-muted pt-5 pb-4">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <h4 class="font-display text-2xl font-bold text-brand-400"><i class="bi bi-book-half me-2"></i>StoreBooks</h4>
+          <p class="text-sm mt-2">Sua livraria online. Projeto acadêmico fictício.</p>
+          <div class="flex gap-4 mt-3">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="text-2xl text-mist hover:text-brand-400 transition-colors hover:animate-spin"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" class="text-2xl text-mist hover:text-brand-400 transition-colors hover:animate-pulse-social"><i class="bi bi-facebook"></i></a>
+            <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X" class="text-2xl text-mist hover:text-brand-400 transition-colors hover:animate-spin"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube" class="text-2xl text-mist hover:text-brand-400 transition-colors hover:animate-pulse-social"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <h5 class="font-semibold text-mist mb-3">Navegação</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#inicio" class="link-anim text-mist-muted hover:text-brand-400 transition-colors duration-200">Início</a></li>
+            <li class="mb-2"><a href="#destaques" class="link-anim text-mist-muted hover:text-brand-400 transition-colors duration-200">Destaques</a></li>
+            <li class="mb-2"><a href="#categorias" class="link-anim text-mist-muted hover:text-brand-400 transition-colors duration-200">Categorias</a></li>
+            <li class="mb-2"><a href="#livros" class="link-anim text-mist-muted hover:text-brand-400 transition-colors duration-200">Livros</a></li>
+          </ul>
+        </div>
+        <div class="col-md-5">
+          <h5 class="font-semibold text-mist mb-3">Receba novidades</h5>
+          <form id="newsletter" class="flex gap-2" novalidate>
+            <input type="email" name="email" required placeholder="seu@email.com" aria-label="E-mail" class="form-control">
+            <button type="submit" class="px-4 rounded-lg bg-brand-500 text-ink-900 font-semibold transition hover:bg-brand-400 active:scale-95">Assinar</button>
+          </form>
+          <p class="text-xs mt-2 mb-0">Sem spam. Cancele quando quiser.</p>
+        </div>
+      </div>
+      <hr class="border-ink-500 my-4">
+      <p class="text-center text-sm mb-0">&copy; 2026 StoreBooks. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- CARRINHO (Offcanvas Bootstrap) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel" aria-labelledby="cartTitle">
+    <div class="offcanvas-header border-b border-ink-500">
+      <h5 class="offcanvas-title font-display text-xl" id="cartTitle"><i class="bi bi-cart3 text-brand-400 me-2"></i>Seu carrinho</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body flex flex-col">
+      <div id="cart-empty" class="text-center text-mist-muted py-5">
+        <i class="bi bi-bag text-5xl text-brand-500"></i>
+        <p class="mt-3">Seu carrinho está vazio.</p>
+        <a href="#livros" data-bs-dismiss="offcanvas" class="inline-block px-6 py-2 rounded-full bg-brand-500 text-ink-900 font-semibold no-underline transition hover:bg-brand-400 active:scale-95">Explorar livros</a>
+      </div>
+      <ul id="cart-list" class="list-unstyled mb-0"></ul>
+      <div id="cart-footer" class="hidden mt-auto pt-3">
+        <div class="mb-3">
+          <p id="ship-msg" class="text-xs text-mist-muted mb-1"></p>
+          <div class="h-1.5 rounded-full bg-ink-600 overflow-hidden"><div id="ship-bar" class="h-full bg-brand-500 transition-all duration-500" style="width:0"></div></div>
+        </div>
+        <form id="coupon-form" class="flex gap-2 mb-3">
+          <input id="coupon-input" class="form-control form-control-sm" placeholder="Cupom (ex.: VERDE10)" aria-label="Cupom">
+          <button type="submit" class="px-3 rounded-lg bg-ink-600 text-mist text-sm transition hover:bg-ink-500 active:scale-95">Aplicar</button>
+        </form>
+        <dl class="text-sm mb-3 space-y-1">
+          <div class="flex justify-between"><dt class="font-normal text-mist-muted">Subtotal</dt><dd id="sum-sub" class="mb-0"></dd></div>
+          <div class="flex justify-between"><dt class="font-normal text-mist-muted">Desconto</dt><dd id="sum-disc" class="mb-0"></dd></div>
+          <div class="flex justify-between"><dt class="font-normal text-mist-muted">Frete</dt><dd id="sum-ship" class="mb-0"></dd></div>
+          <div class="flex justify-between text-lg font-bold pt-2 border-t border-ink-500"><dt>Total</dt><dd id="sum-total" class="mb-0 text-brand-300"></dd></div>
+        </dl>
+        <button type="button" data-act="checkout" class="w-full py-3 rounded-full bg-brand-500 text-ink-900 font-semibold transition hover:bg-brand-400 active:scale-95">Finalizar compra</button>
+        <button type="button" data-act="clear" class="w-full py-2 mt-2 text-sm text-mist-muted hover:text-red-400 transition">Esvaziar carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETALHES DO LIVRO (Modal) -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detail-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body p-4">
+          <button type="button" class="btn-close float-end" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          <div class="row g-4 align-items-center">
+            <div class="col-sm-5"><div id="detail-cover" class="max-w-[260px] mx-auto"></div></div>
+            <div class="col-sm-7">
+              <span id="detail-cat" class="text-brand-400 font-semibold uppercase text-xs tracking-widest"></span>
+              <h3 id="detail-title" class="font-display text-3xl font-extrabold mt-1"></h3>
+              <p id="detail-author" class="text-mist-muted mb-1"></p>
+              <p class="text-sm"><i class="bi bi-star-fill text-brand-400 me-1"></i><span id="detail-rating"></span></p>
+              <p id="detail-desc" class="text-mist-muted"></p>
+              <p id="detail-price" class="text-2xl font-bold text-brand-300"></p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-act="detail-add" class="px-6 py-2.5 rounded-full bg-brand-500 text-ink-900 font-semibold transition hover:bg-brand-400 active:scale-95">Adicionar ao carrinho</button>
+                <button type="button" id="detail-wish" data-act="detail-wish" class="px-6 py-2.5 rounded-full border border-ink-500 text-mist transition hover:border-brand-500 hover:text-brand-400 active:scale-95"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT (Modal) -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-ink-500">
+          <h5 class="modal-title font-display" id="checkoutTitle">Finalizar compra</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <form id="checkout-form" novalidate>
+            <div class="mb-3"><label class="form-label" for="name">Nome completo</label><input id="name" name="name" class="form-control" required minlength="3"><div class="invalid-feedback">Informe seu nome.</div></div>
+            <div class="mb-3"><label class="form-label" for="email">E-mail</label><input id="email" name="email" type="email" class="form-control" required><div class="invalid-feedback">Informe um e-mail válido.</div></div>
+            <div class="row g-3 mb-3">
+              <div class="col-5"><label class="form-label" for="cep">CEP</label><input id="cep" name="cep" class="form-control" required pattern="\d{5}-?\d{3}" inputmode="numeric" placeholder="00000-000"><div class="invalid-feedback">CEP inválido.</div></div>
+              <div class="col-7"><label class="form-label" for="pay">Pagamento</label><select id="pay" name="pay" class="form-select" required><option value="">Selecione</option><option>Pix</option><option>Cartão de crédito</option><option>Boleto</option></select><div class="invalid-feedback">Escolha uma forma.</div></div>
+            </div>
+            <div class="flex justify-between items-center text-lg font-bold mb-3"><span>Total</span><span id="checkout-total" class="text-brand-300"></span></div>
+            <button type="submit" class="w-full py-3 rounded-full bg-brand-500 text-ink-900 font-semibold transition hover:bg-brand-400 active:scale-95">Confirmar pedido</button>
+          </form>
+          <div id="checkout-done" class="hidden text-center py-3">
+            <i class="bi bi-check-circle-fill text-6xl text-brand-400 animate-pop"></i>
+            <h4 class="font-display mt-3">Pedido confirmado!</h4>
+            <p class="text-mist-muted mb-1">Número: <strong id="order-id" class="text-mist"></strong></p>
+            <p class="text-mist-muted mb-1">Enviamos os detalhes para <span id="order-mail"></span></p>
+            <p class="text-mist-muted">Total: <strong id="order-total" class="text-brand-300"></strong></p>
+            <button type="button" data-act="continue" class="px-6 py-2 rounded-full bg-brand-500 text-ink-900 font-semibold transition hover:bg-brand-400 active:scale-95">Continuar comprando</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voltar ao topo + toasts -->
+  <button type="button" id="back-top" data-act="top" class="hidden fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-brand-500 text-ink-900 shadow-book transition hover:bg-brand-400 active:scale-90" aria-label="Voltar ao topo"><i class="bi bi-arrow-up"></i></button>
+  <div id="toasts" class="toast-container position-fixed bottom-0 start-0 p-3" style="z-index:1100"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

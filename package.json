@@ -1,0 +1,9 @@
+{
+  "name": "storebooks",
+  "version": "1.0.0",
+  "description": "StoreBooks - loja online com Grid, Tailwind, Bootstrap e animações",
+  "scripts": {
+    "dev": "npx serve ."
+  },
+  "license": "MIT"
+}

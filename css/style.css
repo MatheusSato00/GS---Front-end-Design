@@ -1,0 +1,45 @@
+/* Tema escuro do Bootstrap alinhado à paleta verde/neutros escuros */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0b0f0d;
+  --bs-body-color: #e6ede8;
+  --bs-border-color: #26332c;
+  --bs-secondary-color: #93a39a;
+}
+.offcanvas, .modal-content { background-color: #111714 !important; border: 1px solid #26332c; }
+.form-control, .form-select { background-color: #171f1b; border-color: #2a3830; color: #e6ede8; }
+.form-control:focus, .form-select:focus { background-color: #171f1b; color: #e6ede8; border-color: #22c55e; box-shadow: 0 0 0 .2rem rgba(34,197,94,.25); }
+.navbar-toggler { border-color: #2a3830; }
+.btn-close { filter: invert(1); }
+
+/* CSS Grid da seção de destaques — áreas nomeadas (breakpoints iguais aos do Tailwind) */
+.featured-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  grid-template-areas: "title" "image" "desc";
+}
+.featured-grid .area-title { grid-area: title; }
+.featured-grid .area-image { grid-area: image; }
+.featured-grid .area-desc  { grid-area: desc; }
+.featured-grid .area-meta  { grid-area: meta; display: none; }
+
+@media (min-width: 768px) { /* md */
+  .featured-grid {
+    grid-template-columns: 1fr 1.2fr;
+    grid-template-areas: "image title" "image desc";
+    align-items: center;
+  }
+}
+@media (min-width: 1024px) { /* lg */
+  .featured-grid {
+    grid-template-columns: 1fr 1.3fr 0.8fr;
+    grid-template-areas: "image title meta" "image desc meta";
+  }
+  .featured-grid .area-meta { display: block; }
+}
+@media (min-width: 1536px) { /* 2xl */
+  .featured-grid { gap: 3rem; }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+.wish-on i::before { content: "\f415"; } /* bi-heart-fill */

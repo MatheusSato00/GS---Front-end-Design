@@ -1,0 +1,11 @@
+// Catálogo. As capas reais vêm da Open Library (por ISBN); se falhar, usa o SVG local.
+window.BOOKS = [
+  { id: "dom-casmurro", title: "Dom Casmurro", author: "Machado de Assis", cat: "Romance", price: 39.9, rating: 4.8, isbns: ["9780374523039", "9788525406798", "9780195103090"], desc: "Bentinho narra sua vida e a dúvida que o consome: Capitu o traiu? Um dos maiores romances da literatura brasileira." },
+  { id: "grande-sertao", title: "Grande Sertão: Veredas", author: "Guimarães Rosa", cat: "Romance", price: 59.9, rating: 4.7, isbns: ["9788520925829", "9780394443461", "9788525423900"], desc: "Riobaldo conta sua vida de jagunço pelo sertão e revisita o amor, a coragem e o pacto com o diabo." },
+  { id: "capitaes-areia", title: "Capitães da Areia", author: "Jorge Amado", cat: "Romance", price: 44.9, rating: 4.7, isbns: ["9788535914061", "9788535921151", "9780141184883"], desc: "A vida de meninos de rua em Salvador, liderados por Pedro Bala, entre a ternura, a violência e a liberdade." },
+  { id: "codigo-limpo", title: "Código Limpo", author: "Robert C. Martin", cat: "Tecnologia", price: 89.9, rating: 4.9, isbns: ["9780132350884", "9788576082675"], desc: "Boas práticas para escrever código legível, testável e fácil de manter, com exemplos reais." },
+  { id: "hobbit", title: "O Hobbit", author: "J.R.R. Tolkien", cat: "Fantasia", price: 54.9, rating: 4.9, isbns: ["9780547928227", "9780261102217", "9788595084742"], desc: "Bilbo Bolseiro parte com treze anões e o mago Gandalf para recuperar um tesouro guardado por um dragão." },
+  { id: "pequeno-principe", title: "O Pequeno Príncipe", author: "Antoine de Saint-Exupéry", cat: "Infantil", price: 29.9, rating: 4.9, isbns: ["9780156012195", "9788522008731", "9788595081512"], desc: "Um piloto perdido no deserto conhece um príncipe de outro planeta e aprende o que é essencial." },
+  { id: "1984", title: "1984", author: "George Orwell", cat: "Ficção", price: 42.9, rating: 4.8, isbns: ["9780451524935", "9788535914849"], desc: "Num Estado totalitário que vigia tudo, Winston Smith ousa pensar por conta própria." },
+  { id: "sapiens", title: "Sapiens", author: "Yuval Noah Harari", cat: "Não ficção", price: 69.9, rating: 4.7, isbns: ["9780062316097", "9788525432186"], desc: "Uma breve história da humanidade, da Revolução Cognitiva aos dias de hoje." }
+];
